@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="omnifex-sheet" content="">
+<meta name="omnifex-sheet-api" content="https://script.google.com/macros/s/AKfycbxSUo-KVfZ2i3vW-mc6K_le7TfX61wOKUKsUkLUtbrpopyWaspp0uwjCBU6HvYGSpFP/exec">
+<meta name="omnifex-edition" content="694efc4ebe3b">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Omnifex · 评测认领表</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fafaf8;color:#202b25;font:14px/1.6 system-ui,sans-serif}main,nav{width:min(1280px,94%);margin:auto}header{background:#fff;border-bottom:1px solid #ddd}nav,.bar,.filters,.actions,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{height:60px}nav strong{font-size:18px;letter-spacing:-.5px}nav strong:before{content:'';display:inline-block;border-top:17px solid #388155;border-left:6px solid transparent;border-right:6px solid transparent;width:6px;margin-right:8px}nav span,.meta,small{color:#63716a}nav span{margin-left:auto;font:12px monospace}h1{font-size:29px;letter-spacing:-1px;margin:30px 0 6px}p{margin:4px 0 18px}.bar{justify-content:space-between;align-items:flex-end}.stats{display:flex;gap:26px;margin:16px 0 22px}.stats span{display:grid;font-size:12px;color:#63716a}.stats b{font:600 24px/1.5 ui-monospace,monospace;color:#223b2e}.filters{margin:12px 0;gap:8px}input,select,button{font:inherit;border:1px solid #cdd6cf;background:white;color:inherit;padding:7px 11px;border-radius:5px;min-height:36px}input{min-width:0}#search{flex:1;min-width:200px}button{cursor:pointer;font-weight:550}button:hover:not(:disabled){border-color:#196d44;color:#196d44}button:disabled{opacity:.4;cursor:default}button.primary,button.primary:hover{background:#156541;color:white;border-color:#156541}button.primary:hover{background:#074b30}button.small{font-size:13px;padding:4px 12px;min-height:31px}.table{overflow:auto;background:#fff;border:1px solid #dce2dc;border-radius:7px}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left;font-size:13px}th{color:#5c695f;background:#f1f4f0;font-size:12px;font-weight:550}td,th{border-bottom:1px solid #e7eae6;padding:12px}td:last-child{text-align:right}td strong{font-size:14px;display:block;max-width:360px;white-space:normal}td small{display:block;font:11px/1.7 monospace;max-width:320px;white-space:normal;overflow-wrap:anywhere}tr:last-child td{border:0}tr:hover td{background:#f8fbf7}.pill{color:#226444;background:#e9f5eb;padding:4px 8px;border-radius:4px;font-size:12px}.error{background:#fce9e1;color:#a4341c}.running,.claimed{background:#e9f1fe;color:#34598a}.review{color:#805100;background:#fff3d9}footer{justify-content:flex-end;margin:14px 0 40px}#count{margin-right:auto}dialog{width:min(490px,94%);color:inherit;border:1px solid #ced7d0;border-radius:10px;padding:24px}dialog::backdrop{background:#0d211a66}h2{margin:0 0 12px;font-size:21px}#details{white-space:pre-line;overflow-wrap:anywhere;background:#f4f6f3;padding:14px;border-radius:5px}.actions{justify-content:flex-end;margin-top:16px}code{display:block;padding:12px;background:#173529;color:#fff;overflow-wrap:anywhere;border-radius:4px;user-select:all}#notice,#warning{color:#a4341c}#notice.ok{color:#156541}#notice:empty,#warning:empty{display:none}#hint{font-size:13px;color:#58675d;margin:8px 0}#progress{height:4px;background:#e2e7e1;border-radius:4px}#meter{height:100%;background:#20734d}#model{max-width:100%}
+@media(max-width:760px){nav{height:50px}nav span{font-size:10px}.stats{width:100%;justify-content:space-between;gap:5px;margin:0 0 12px}.stats b{font-size:20px}h1{font-size:24px;margin-top:18px}.filters>*{flex:auto}#model{width:100%}thead{display:none}table,tbody{display:block}tr{display:grid;grid-template-columns:1fr auto;padding:12px;gap:5px;border-bottom:1px solid #dce2dc}td{display:block;padding:0;border:none;white-space:normal;overflow-wrap:anywhere;min-width:0}td:nth-child(2),td:nth-child(3){grid-column:1/-1}td:nth-child(4){grid-column:2;grid-row:1}td:nth-child(5){align-self:center}td:nth-child(6){grid-column:2}td small{max-width:100%}td strong{max-width:none}footer{gap:6px}}
+
+[hidden]{display:none!important}dialog{width:min(680px,94%)}button,a,summary{touch-action:manipulation}a,summary{color:#156541;cursor:pointer;font-weight:600}summary{padding:12px 0}details{border-top:1px solid #dae4db;margin:12px 0}details p{max-width:860px}section{padding:4px 0}h2 span{color:#25724e;font:15px monospace;margin-right:12px}.info{background:#edf4ee;padding:12px 16px;border-radius:7px;margin:8px 0 16px}.info p{margin:0}.info a{margin-right:14px}#model{max-width:100%}#selected{white-space:pre-line;overflow-wrap:anywhere;background:#f3f6f3;padding:12px 14px;border-radius:6px}#commands h3{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;margin:14px 0 6px}code{white-space:pre-wrap;font-size:13px}#warning{margin:8px 0}#empty{padding:32px 16px;text-align:center}td:nth-child(3){white-space:normal;overflow-wrap:anywhere}#commands p{margin:10px 0;color:#56655b}#notice{margin:0 0 10px}#detailsLink{margin-left:auto}#guide{scroll-margin-top:12px}footer{margin-bottom:20px}#close{margin-left:auto}#statusHint{font-size:13px}#clear{color:#8e3b23}
+@media(max-width:760px){dialog{padding:16px}.bar{align-items:start}.stats{justify-content:flex-start;gap:22px}td:nth-child(4){align-self:center}td:nth-child(5){grid-column:1;grid-row:4}td:nth-child(6){grid-column:2;grid-row:4}#detailsLink{margin-left:0}#commands h3{flex-wrap:wrap}.info{padding:10px 12px}.actions{gap:8px}#search{width:100%}footer{justify-content:center}#count{width:100%;text-align:center}}
+#guide{background:#fff;border:1px solid #dae4db;border-radius:7px;padding:0 18px;overflow-wrap:anywhere}
+#guide>summary{font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;padding-bottom:16px}
+.steps section{border-top:1px solid #e7eae6;padding-top:12px}
+.steps h2{font-size:17px;margin-bottom:6px}
+.steps p,.steps details{margin:4px 0}
+.steps details{border:0}.steps summary{padding:2px 0}
+.steps ol{margin:6px 0 0;padding-left:20px}
+#filters{scroll-margin-top:12px}
+#claim label{display:block;font-weight:600;margin:12px 0 4px}
+#claim input{display:block;width:100%;margin-top:4px;font-weight:400}
+#claim input:focus{outline:2px solid #25724e;outline-offset:1px}
+#claim input[aria-invalid=true]{border-color:#a4341c}
+#claim small{display:block;line-height:1.6;margin:12px 0 0}
+#selected{display:grid;gap:3px}
+#selected strong{font-size:16px}
+#receipt{background:#eef5ef;padding:12px 14px;border-radius:6px;overflow-wrap:anywhere}
+#receipt p{margin:4px 0 10px;white-space:pre-wrap}
+#receipt h3{margin:0;font-size:16px}
+#commands details{margin-bottom:0}
+#commands summary{font-size:15px}
+@media(max-width:760px){.steps{grid-template-columns:1fr;gap:6px}#guide{padding:0 12px}}
+</style>
+</head>
+<body>
+<header><nav><strong>Omnifex</strong><span>TASTE 4.0　/　CLI　/　AVG@3</span></nav></header>
+<main>
+<div class="bar">
+  <div><h1>评测认领表</h1><p class="meta">选择要评测的题目和模型，填写认领信息后即可查看运行命令。</p></div>
+  <div class="stats"><span><b>227</b>题目</span><span><b>9</b>模型</span><span><b>2,043</b>工单</span></div>
+</div>
+<div class="info">
+  <p id="intro">这里只生成个人认领单，不会自动占用工单。请复制并私发给负责人，收到确认后再运行。</p>
+  <a id="team" hidden target="_blank" rel="noopener noreferrer">查看团队进度 ↗</a>
+  <a id="detailsLink" href="#filters">直接前往认领表 ↓</a>
+  <a href="../../omnifex-benchmark/index.html#quick-start">快速开始 · 环境与命令 →</a>
+</div>
+<details id="guide" open><summary>操作指南 · 认领、环境准备、运行与交付</summary>
+<div class="steps">
+<section>
+<h2><span>01</span>认领工单</h2>
+<p>核对题目、模型与费用，点击「认领」。填写<b>姓名、GitHub 用户名和 Hugging Face 用户名</b>，点击「确认认领」。题目、模型和运行参数已固定，无需手动填写。</p>
+<p>复制认领单并私发给负责人。收到工单确认和访问权限后再运行，避免重复计费。</p>
+</section>
+<section>
+<h2><span>02</span>准备官方环境</h2>
+<p>接受邀请，确认能读取 GitHub 协作仓库和 HF 私有题包。自备 Linux x86_64、Python 3.12+、Git、Docker 和模型额度。按<a href="../../omnifex-benchmark/index.html#quick-start">快速开始 · 团队认领</a>第 1–4 步安装并配置环境。</p>
+<details><summary>从哪里开始？</summary><p>先按 Skill 01 安装 Harbor 0.28.0、构建并检查 CLI 镜像。在题包目录配置本机 .env 并按连接方式设置 ROSTER_DIR。自定义 HTTPS 网关必须先运行官方 configure_rollout.py。通过 check_rollout_ready.py 后再做两项冒烟。</p></details>
+</section>
+<section>
+<h2><span>03</span>先验证，再正式运行</h2>
+<p>按快速开始第 5 步先执行 NOP，检查空提交判分与隔离记录。再按顺序复制认领单中的命令：</p>
+<ol>
+<li><b>模型冒烟</b>　额外计费一次。检查工具调用、实际读图和推理档，失败就停下。</li>
+<li><b>正式执行</b>　只粘贴一次，完成 3 个独立试次。向负责人同步「运行中」。</li>
+<li><b>导出轨迹</b>　保留原始作业记录和正式作业名。</li>
+</ol>
+</section>
+<section>
+<h2><span>04</span>复核与交付</h2>
+<p>向负责人同步「待复核」，按 Skill 02 检查三个试次，记录失败、错误及异常通过的证据。按 Skill 03 归档、双重校验、核对汇总并脱敏，私下交付压缩包和 SHA-256 文件。中断请保留记录，联系负责人，不要自行补跑。</p>
+</section>
+</div>
+</details>
+<div class="filters" id="filters">
+  <input type="search" id="search" placeholder="搜索工单号或模型，如 M06-T001" aria-label="搜索工单">
+  <select id="model" aria-label="筛选模型"><option value="">全部模型</option></select>
+  <button id="mine">我的认领单</button><button id="refresh">刷新状态</button><button id="reset">重置筛选</button>
+</div>
+<p id="notice" role="alert"></p>
+<div class="table">
+<table><thead><tr><th>工单</th><th>题目</th><th>模型</th><th>采样</th><th>我的记录</th><th>操作</th></tr></thead><tbody id="body"></tbody></table>
+<div id="empty" hidden>没有匹配的工单，试试重置筛选。</div>
+</div>
+<footer><span id="count" class="meta"></span><button id="prev">上一页</button><span id="position"></span><button id="next">下一页</button></footer>
+</main>
+<dialog id="panel" aria-labelledby="heading">
+  <h2 id="heading"></h2>
+  <div id="selected"><strong id="selection"></strong><span id="settings"></span></div>
+  <form id="claim" autocomplete="off">
+    <label>姓名<input id="owner" name="owner" required maxlength="40" placeholder="填写团队中使用的姓名"></label>
+    <label>GitHub 用户名<input id="github" name="github" required maxlength="39" autocapitalize="none" spellcheck="false" placeholder="例如 octocat"></label>
+    <label>Hugging Face 用户名<input id="hf" name="hf" required maxlength="96" autocapitalize="none" spellcheck="false" placeholder="例如 alex-ml"></label>
+    <small id="formNote">三项均为必填。不要填写邮箱、主页链接、密码或 Token。认领单仅保存在当前标签页，关闭前请复制并私发给负责人。</small>
+  </form>
+  <div id="commands" hidden>
+    <div id="receipt">
+      <h3>认领单已生成</h3>
+      <p id="summary"></p>
+      <button class="primary small" data-copy="summary">复制认领单</button>
+      <button class="small" id="edit">修改信息</button>
+    </div>
+    <p id="receiptNote">请将认领单私发给负责人。网页不会自动发送或锁定工单，收到确认和授权后再运行。关闭标签页前请保存认领单。</p>
+    <a id="setupLink" href="../../omnifex-benchmark/index.html#quick-start">快速开始 · 配置环境并完成 NOP 自检 →</a>
+    <details open><summary>运行命令</summary>
+    <p>在快速开始使用的同一 Bash 终端、omnifex-tasks 目录中执行。先确认 .env 和 ROSTER_DIR 已配置，跑前体检与 NOP 自检都已通过。</p>
+    <h3>1 · 模型冒烟（另行计费）<button class="small" data-copy="smoke">复制冒烟命令</button></h3><code id="smoke"></code>
+    <h3>2 · 正式评测（三次采样）<button class="small primary" data-copy="formal">复制正式命令</button></h3><code id="formal"></code>
+    <p>命令从官方题包自动读取并核对题目。核实真实读图和推理档后再执行，一次即可。不要重复启动同名作业。</p>
+    <h3>3 · 导出轨迹<button class="small" data-copy="trace">复制导出命令</button></h3><code id="trace"></code>
+    <p>正式作业名：<b id="job"></b>。按 Skill 02 复核，再按 Skill 03 归档、校验和交付。</p>
+    </details>
+  </div>
+  <p id="warning" role="alert"></p>
+  <div class="actions"><button id="clear" hidden>删除认领单</button><button id="close">关闭</button><button class="primary" id="confirm" type="submit" form="claim" disabled>确认认领</button></div>
+</dialog>
+<script id="catalog" type="application/json">{"models":[{"slot":"M01","model":"openai/gpt-6.3-astra","agent":"codex","version":"0.177.3","effort":"max","yaml":"gpt_6_3_astra"},{"slot":"M02","model":"anthropic/claude-opus-5-5","agent":"claude-code","version":"2.1.346","effort":"max","yaml":"claude_opus_5_5"},{"slot":"M03","model":"google/gemini-4-neon","agent":"antigravity-cli","version":"1.5.31","effort":"xhigh","yaml":"gemini_4_neon"},{"slot":"M04","model":"google/gemini-4-carbon","agent":"antigravity-cli","version":"1.5.31","effort":"high","yaml":"gemini_4_carbon"},{"slot":"M06","model":"openai-compat/deepseek-v4.1-flash-1214","agent":"opencode","version":"1.19.5","effort":"max","yaml":"deepseek_v4_1_flash_1214"},{"slot":"M07","model":"openai-compat/kimi-k3.1-pro","agent":"opencode","version":"1.19.5","effort":"max","yaml":"kimi_k3_1_pro"},{"slot":"M08","model":"openai-compat/glm-5.4","agent":"opencode","version":"1.19.5","effort":"max","yaml":"glm_5_4"},{"slot":"M09","model":"openai-compat/step-5","agent":"opencode","version":"1.19.5","effort":"max","yaml":"step_5"},{"slot":"M10","model":"openai-compat/MiniMax-M4","agent":"opencode","version":"1.19.5","effort":"max","yaml":"minimax_m4"}],"checks":["eb59efe584ecc66dc690f2a6","7ef87b96f57a2c67463aa432","5c3f7bd8a3dd585321578245","39c072f42ca81ff84df49744","a5272cae51c1c2df0932c691","8d244461e965882ce4bb116d","495335e8bc3f1a4567c2f1f9","c1d14b48753dd1977735a0b9","6ca533e5b8356bc6cd2d869c","d7308dc6b843f295919252b8","5008247a11e0925329312529","59af3caef186887ee5509ec2","7dccb4c54762966d16fdfdf4","7cfff0644e21b67320437d86","5f671f6875d582a47be5d7e8","168e8d8636d5310e9053416d","e76adeff1b4f7b57b03078c1","e64950a8bf54b3f915ee0a28","8daa6b8ab96067b57aed4123","cee7e42f725276d9ae0dc9c1","ac1a398bca1f786c7bbac0c5","2a7baaa4bf11d5eedc3e9540","5510f95de4b94ad898318cc4","a7d701bab6474b6d9720982d","beca14011b70c295b14983c0","6c37cb4816cec76b8d662ac6","c0525b04c5ed15f267afbdad","36c5a24a1f1cb5a157c81442","956407d244763928d72c6e9b","179d6832a216a03d668f1780","31d414600417cda8ece82ca9","1ac42cfc211c58a821ead68a","0bef8c24242ca809be4cc2b8","1006c8301cddcdf738924dc3","3d3df5c495c0506a083ee5f9","92456e0bb40e6f2cb1fe043d","494633ff3a825dce2b71d37b","09e1c06da3ff58c5d92a1cb4","c7dec7783bc668ac6a104667","7848fd7b920df78c4708f307","de6cf55d42248375c76a88a5","747e505b1ebad6198a485e47","c137252eaa3c70b7a5155770","8b49aa0bc5d51361d3a613a0","b2c0b01b4caef9a4ea8685e9","c79a9e6c150cbfb5ff404f6e","49d8f4c1890a3fe69ab5124d","a06cd56f4cc9a63131e55334","91460c8de9878887f5fb49c6","da6fb93e8d924ea7333add53","869ff7d11967895fbf497506","63055354f931053c4d245aa1","c651f2fa2aad95be306bbcd2","740e74cd19a90d5c26b4818d","69d88213c04a871ba289408c","871c6dfa4be867518426b7e9","5f711da96cf8be3a7344e6ef","d3f906c6337652d74b1611a1","1c3bfdefbb71b857ae683fa1","21eef95fd2551037d0d8542f","e3e06ee51fea6813446529fb","5b041e5fbb567c8822b6def4","1132b8846d92a1f531ed3332","e2cd6e881559599746a885b1","b30286590424721259c3bc29","50a115a7c6ad1ae5302c69ef","1d1d122de01661c048d6660a","14ecd506db39a87f2db87117","3f345ca2901fc00ec5045547","18093c2da60649858b31659c","7703778f5436f9fd09402333","f4ead8eaec3b29b2e4b91648","33c91d04832032beeecaa205","8629e5f5d55940fb8d70490a","1d7e3ea685da671617529a69","d34142079e1b1d38de526b70","1dee93f51c790827c2c4b158","e857282cb47e5d20732a97e2","2bf3774d4925f2cb2158ef03","73c973a33ebd74e94dd269d9","e60388902dd7073c955f0480","09d2c29da5c734bd4cbd8ea7","f332bb0430ab926055cdf812","fa834fc4b7ee12604771a9bd","009f6a5e8e54ee8bb01bae0d","e7ecc34df3954a2a15221f7f","eb01560ff052f58d6ad3b091","444bf6b44b086fae6df4d478","868841d41763788159841ee1","faca3eb6edeebd9d795c542a","aeb594ebfca0288163b911d4","c958b736951fc6890c342297","a306e13e9a271aa278b5ae7e","ef7a77bbc4c6c50b8352d209","ae5548507a114318ceff7936","b5954146fc82385e3494d4be","4ba11e64ffb43a59f589c691","a035347d9a893adb00eee03e","de0fab89da7b60b5b260d1c6","daaa6321b0f81e092c034939","0c457dd6b427698620d60d11","e482ba568b6973725197e4c7","1fbf53ba82486850256077d2","9082e80b178d87cce5dc3ed0","c21a66bf8c534d76b1848b65","f1ff08c41b689b1f7c7e0991","f9d229d86ed8086239b6afbb","18a7490e70f7d37ebf1a4fb7","15cd5a69f0e23f5e020d4325","35a6148da73417d08bc3b099","6fc5a1918768e7fe52984db0","be0ab7521c86b636408bb1b9","d3251269acf59119aeeb055f","a51844a5bcb3caa2021126e2","f036272685f2e3ae3e223cea","5ab4a8c6fc49173ba878a43a","90991f6e2c050e1dd4856bb8","360c773ceb658da555998657","21bc5bb17f78d491b7adf2de","25cb2b8ef9d00a7ce9457f89","3996be1c2dfdcc9b26dbfcfb","b3c5955b2bd833f24d19e2b6","9e8cd3f763ebdcd39dafac85","c9696b24060f9ace07cfc34f","09a60c0456dea3bed898ccab","9fbc8531a1b18144a65d7920","d7f68d7e4badf9d218729bd6","7e32732d0c859f833b457e5a","cd0c6e1cc080effebd1f9f74","bbe2bafb61b3050b7578e6ea","1e3467daed3f975f02c33e92","a501978a4fae5dfaa6138094","07c3400e4e998caa09b2a35b","3e57f1bf1fb5c10a91fc0797","f432cf6f4870fab6a22c4f3b","53ef08c54c9701f060e4e4ee","2db4d7456306f5910390f131","74fc280315014031d7924560","89019b8e897d428c04629853","d74d7dfbd94ebb1ddc4b05f7","017c29258e9082129161b212","7ab9b9fb6dea3105b69b9676","7144cd685e5ccc18706180dc","901c433f4b2cc68ca9a8a196","525f97de6d7559fda0987891","142b8f16d0ef52c1c3f585d7","2c567ae2a561475f2159b7b6","4b7c2ec1fd5c4c74eb925935","c00f2ee871cddbd4568d2036","63d19ee09529dfceea32912f","b5b4059f600f8d9d03a09e95","623a413a7d8c34f570029a62","add93fc68fe70bc143a32b5b","0302e7b94fd09d0c18a5dfe4","b6378a0e5107238bdd790634","60a16a376d494b24bd3ea288","3cbf03cc841351068be7dd31","fd9524f1a2f0808bef29b181","040a3121608b7b42ef97cf8c","7ec7828782726842c8a5e04c","c47ab238570a36492b2e10a3","435f748e4ec5023e5f7e583b","209e21dbe2c6674b491d098d","3a1c69185e99555c957f1343","81ada47e6f7d6991d19b0b24","b750441e1dc6e4eae6f3ae2e","9bc4b46184f9952f0e9847c9","eb022f6d17a6a6432a25225e","2be54ca2527e64550b750d25","741492ad67cb5864d0d4e65c","f526abe4c5524a2274302214","bfc7372cb8c972ee81b628c1","240f7a00a73fd96420a84fbd","8a15ecda079b9d8aca4dca71","e05875d0781d782ee20286dc","d97b6843bfc8362b0e8c986f","8a4f04a95337de4ec3c4219a","baf6f4d93ec51f7f82c7e1a6","118ff2113c09101f6adfaf84","166fb7b4df2056710346cdf8","c5800c9417971fdac58dd7e1","30cf313045b7b7f2e14e7b14","baf6495fd5c951704e2175db","8d188e5b9b53237882d2e38a","e77a321ed18ddf2600f3a2b4","da0c81795e1655fd6cd6283a","2b35fe4afd5afe3f73c90b34","d47da06a6f12ecfe40563135","59c0cdfa20ac0e6266137b64","7c9da8fe969616f920da20d7","04d7a5b669e5cd05ef5fbb0c","e9869ebd7a59f5eae727b44f","a1785836b16bca4c72d53ab6","2451a925024843fb7afe9796","c5ef29edfff5e277cee53775","da327749eda6725d86606231","6404dab20c328c3aecca7d3e","4d587c2d7b2c2f40013a8680","ea926013c9d54ae0f01c77a4","3d31c9e426920132f7bb7fee","6e90d77d42299629deec6dff","cec472332c6184a6a9f61a37","3ae56293002e4d449729ed55","ab556aabe6cde8ad54490dee","d629048f1ca7c269bdfdd75b","fb979ffd2a8f25095cbad3e3","916ccd9ca5d57df8d24defe0","bd42120f7b3c16b562d54e35","761188015f322425706ffb6c","123b9d748953f2f7bf9cb7b5","cadb99bf4cc6026ac97f3b76","1b969405112cc5c483f13d2f","75cb1f1d9507671039a31f11","d320abee30d6a6fadd26cae2","8a68e115fd23e14f57a01ff1","4580d79eb56acbd3d4067157","0fbf888d53900cf5292691e5","6efbd2f8c57ae49653ff0144","a836975954452bb7d5bd77d5","6005802f796014df9597df57","04b9113716d6ad8294603cbc","34eb8858b86a3325711a84d4","0654c50ff586a9d655d7b698","d9a36408c0cd625d12978931","e6856d816257d3ff6b7c205e","ef344156984ed887d487d590","f84da7b7e2ddc13685f050b0"],"revision":"4722769b598279f1935bdc4c34ff38bae78576ea"}</script>
+<script>
+const get = id => document.getElementById(id);
+const {models,checks,revision} = JSON.parse(get('catalog').textContent);
+const pageSize = 25;
+const rows = models.flatMap(model => checks.map((digest,index) => {
+  const number = `T${String(index+1).padStart(3,'0')}`;
+  return {id:`${model.slot}-${number}`,model,number,index,digest};
+}));
+const link = document.querySelector('meta[name="omnifex-sheet"]').content.trim();
+if (link) {
+  try {
+    const url = new URL(link);
+    if (url.protocol !== 'https:' || url.username || url.password) throw Error();
+    get('team').href = url.href;
+    get('team').hidden = false;
+  } catch {get('notice').textContent='团队表链接无效，请向负责人索取正确地址。';}
+}
+const apiBase = document.querySelector('meta[name="omnifex-sheet-api"]').content.trim().replace(/\/$/, '');
+const edition = document.querySelector('meta[name="omnifex-edition"]').content.trim();
+const shared = Boolean(apiBase);
+const store = shared ? localStorage : sessionStorage;
+const prefix = `omnifex:receipts:${revision}:${location.pathname}:`;
+const records = new Map();
+const sharedState = new Map();
+const statusLabels = {free:'待认领',claimed:'已认领',running:'运行中',review:'待复核',error:'异常'};
+let current, page = 1, mine = false;
+const format = number => number.toLocaleString('en-US');
+const modelLabel = model => model.model.split('/').pop();
+const agentLabel = model => `${model.agent} ${model.version} · ${model.effort}`;
+const fields = ['owner','github','hf'];
+const rules = {
+  owner: /^[\p{L}\p{N}][\p{L}\p{M}\p{N} .·'’_-]{0,39}$/u,
+  github: /^(?!.*--)[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i,
+  hf: /^[a-z\d](?:[a-z\d_-]{0,94}[a-z\d])?$/i
+};
+function validField(field,value) {
+  return typeof value==='string' && rules[field].test(value) && !/^(hf_|gh[pousr]_|github_pat_|sk-)[a-z\d_-]{16,}$/i.test(value);
+}
+async function api(action, body) {
+  if (!shared) return null;
+  const url = new URL(apiBase);
+  if (action === 'state') {
+    url.searchParams.set('action','state');
+    const response = await fetch(url, {cache:'no-store'});
+    if (!response.ok) throw Error('共享表暂时不可用');
+    return response.json();
+  }
+  const response = await fetch(url, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action, edition, ...body})});
+  if (!response.ok) throw Error('共享表暂时不可用');
+  return response.json();
+}
+async function refreshShared() {
+  if (!shared) return;
+  try {
+    const data = await api('state');
+    sharedState.clear();
+    for (const [row, value] of Object.entries(data.records || {})) sharedState.set(row, value);
+    if (get('notice').className === 'ok') get('notice').textContent = '';
+  } catch (error) {
+    get('notice').className = '';
+    get('notice').textContent = '无法同步共享认领状态，请稍后点「刷新状态」。';
+  }
+  draw();
+}
+function rowStatus(row) {
+  const value = sharedState.get(row.id);
+  return value ? value[1] : 'free';
+}
+function rowOwner(row) {
+  const value = sharedState.get(row.id);
+  return value ? value[0] : '';
+}
+function draw() {
+  const filter = get('search').value.trim().toLowerCase();
+  const filtered = rows.filter(row => {
+    if (mine && !records.has(row.id)) return false;
+    if (get('model').value && row.model.slot !== get('model').value) return false;
+    return [row.id,row.model.model,row.model.agent].join(' ').toLowerCase().includes(filter);
+  });
+  const pages = Math.max(1,Math.ceil(filtered.length/pageSize));
+  page = Math.min(page,pages);
+  get('count').textContent = `${format(filtered.length)} / ${format(rows.length)} 张工单`;
+  get('mine').textContent = mine ? '查看全部' : `我的认领单 (${records.size})`;
+  get('mine').setAttribute('aria-pressed',String(mine));
+  get('position').textContent = `${page} / ${pages}`;
+  get('prev').disabled = page===1;
+  get('next').disabled = page===pages;
+  get('empty').hidden = filtered.length>0;
+  get('empty').textContent = mine && !records.size ? '当前标签页没有认领单。请回到原标签页查看，或点击「查看全部」选择工单。' : '没有匹配的工单，试试重置筛选。';
+  const fragment = document.createDocumentFragment();
+  for (const row of filtered.slice((page-1)*pageSize,page*pageSize)) {
+    const saved = records.has(row.id);
+    const status = shared ? rowStatus(row) : (saved ? 'claimed' : 'free');
+    const owner = shared ? rowOwner(row) : '';
+    const line = document.createElement('tr');
+    function cell(text,note) {
+      const node=line.insertCell();node.textContent=text;
+      if(note) node.appendChild(document.createElement('small')).textContent=note;
+      return node;
+    }
+    cell(row.id,'CLI');
+    const question=cell('');
+    const title=document.createElement('strong');
+    title.textContent=`题目 ${row.number}`;
+    question.prepend(title);
+    cell(modelLabel(row.model),agentLabel(row.model));
+    cell('3 次');
+    const badge = cell('').appendChild(document.createElement('span'));
+    badge.className = 'pill ' + (status==='free' ? '' : status);
+    badge.textContent = status==='free' ? (saved ? '已生成认领单' : '—') : (statusLabels[status] || status) + (owner ? ' · ' + owner : '');
+    const button=cell('').appendChild(document.createElement('button'));
+    button.className = 'small' + (status==='free' ? ' primary' : '');
+    button.textContent = status==='free' ? (saved?'查看认领单':'认领') : (saved?'查看认领单':'查看');
+    button.onclick = () => show(row);
+    fragment.append(line);
+  }
+  get('body').replaceChildren(fragment);
+}
+function show(row,editing=false) {
+  current = row;
+  const saved = records.get(row.id);
+  const status = shared ? rowStatus(row) : (saved ? 'claimed' : 'free');
+  const viewing = Boolean(saved) && !editing;
+  const locked = shared && status !== 'free' && !saved;
+  get('heading').textContent = viewing?'我的认领单':editing?'修改认领信息':locked?`工单 ${statusLabels[status]||status}`:'认领评测任务';
+  get('selection').textContent = `题目 ${row.number} · ${modelLabel(row.model)}`;
+  get('settings').textContent = `${agentLabel(row.model)} · CLI · 3 次独立试次`;
+  get('claim').hidden = get('confirm').hidden = viewing || locked;
+  get('commands').hidden = get('clear').hidden = !viewing;
+  get('warning').textContent = '';
+  get('confirm').textContent = editing?'保存修改':'确认认领';
+  for (const field of fields) {
+    get(field).value = editing?saved[field]:'';
+    get(field).removeAttribute('aria-invalid');
+  }
+  get('confirm').disabled = !editing;
+  if (viewing) {
+    get('setupLink').href = '../../omnifex-benchmark/index.html' + (row.model.agent==='opencode'?'?gateway=1':'') + '#quick-start';
+    get('summary').textContent = `Omnifex · ${row.id} · ${modelLabel(row.model)}\n姓名：${saved.owner}\nGitHub：${saved.github}\nHugging Face：${saved.hf}`;
+    const name = 'omnifex-'+row.id.toLowerCase();
+    const command = 'harbor run --env-file .env -c "${ROSTER_DIR:?}/'+row.model.yaml+'.yaml" -p tasks';
+    const lookup = `python -c 'import hashlib,json,sys; task=json.load(open("registry.json"))[0]["tasks"][${row.index}]["name"]; hashlib.sha256(("omnifex-4:"+task).encode()).hexdigest().startswith("${row.digest}") or sys.exit("题包版本不匹配，请核对下载版本"); print(task)'`;
+    get('smoke').textContent = `${command} -i corne_trs -k 1 --job-name smoke-${name} --yes`;
+    get('formal').textContent = `task_id=$(${lookup}) &&\n${command} -i "\${task_id:?}" -k 3 --job-name ${name} --yes`;
+    get('trace').textContent = `harbor traces export --path jobs/${name}`;
+    get('job').textContent = name;
+    for (const button of document.querySelectorAll('[data-copy]')) button.textContent=button.dataset.label;
+  }
+  if (locked) get('warning').textContent = `这张工单已被 ${rowOwner(row) || '其他参与者'} 认领（${statusLabels[status]||status}），请刷新后选择其他工单。`;
+  if (!get('panel').open) get('panel').showModal();
+  if (!viewing && !locked) get('owner').focus();
+  get('panel').scrollTop = 0;
+}
+function validate() {
+  const record = {};
+  let warning = '';
+  let complete = true;
+  for (const field of fields) {
+    const input = get(field);
+    const value = input.value.trim();
+    const valid = validField(field,value);
+    const invalid = Boolean(input.value) && !valid;
+    input.setAttribute('aria-invalid',String(invalid));
+    if (invalid && !warning) warning = field==='owner'?'请填写有效姓名。':`请填写有效的 ${field==='github'?'GitHub':'Hugging Face'} 用户名，不要填写链接、邮箱或密钥。`;
+    if (!valid) complete = false;
+    record[field] = value;
+  }
+  get('warning').textContent = warning;
+  get('confirm').disabled = !complete;
+  return complete?record:null;
+}
+get('claim').oninput = validate;
+get('claim').onsubmit = async event => {
+  event.preventDefault();
+  const record = validate();
+  if (!record || get('claim').hidden) return;
+  const row = current;
+  if (shared) {
+    get('confirm').disabled = true;
+    try {
+      const result = await api('claim', {row: row.id, ...record});
+      if (result.error) throw Error(result.error);
+      sharedState.set(row.id, [record.owner, 'claimed', '']);
+      record.code = result.code;
+    } catch (error) {
+      get('warning').textContent = error.message || '认领未成功，请刷新后重试。';
+      get('confirm').disabled = false;
+      await refreshShared();
+      return;
+    }
+  }
+  records.set(row.id, record);
+  try {store.setItem(prefix+row.id, JSON.stringify(record));}
+  catch {get('notice').textContent='浏览器无法保存认领单，请在刷新前复制。';}
+  draw();show(row);
+};
+get('edit').onclick = () => show(current,true);
+get('clear').onclick = async () => {
+  if (!window.confirm('删除当前认领单？如已发给负责人，请另行通知对方。')) return;
+  const row = current;
+  const saved = records.get(row.id);
+  let message = '';
+  if (shared && saved?.code) {
+    const button = get('clear');
+    button.disabled = true;
+    button.textContent = '正在退回…';
+    get('warning').textContent = '';
+    try {
+      const result = await api('release', {code: saved.code});
+      if (result.error && !/认领码无效/.test(result.error)) throw Error(result.error);
+      if (result.error) {
+        message = `共享表中已无 ${row.id} 的认领记录，已清除本地认领单。`;
+      } else {
+        sharedState.delete(row.id);
+        message = `已退回工单 ${row.id}，该行已恢复「待认领」。`;
+      }
+    } catch (error) {
+      get('warning').textContent = error.message || '退回失败，请稍后重试。';
+      button.disabled = false;
+      button.textContent = '删除认领单';
+      return;
+    }
+    button.disabled = false;
+    button.textContent = '删除认领单';
+  }
+  records.delete(row.id);
+  try {store.removeItem(prefix+row.id);} catch {}
+  get('panel').close();draw();
+  get('notice').className = message ? 'ok' : '';
+  get('notice').textContent = message;
+};
+async function copy(button,element) {
+  try {await navigator.clipboard.writeText(element.textContent);button.textContent='已复制';}
+  catch {
+    window.getSelection().selectAllChildren(element);
+    button.textContent='请手动复制';
+  }
+}
+for (const button of document.querySelectorAll('[data-copy]')) {
+  button.dataset.label = button.textContent;
+  button.onclick = () => copy(button,get(button.dataset.copy));
+}
+get('close').onclick = () => get('panel').close();
+get('prev').onclick = () => {page--;draw();get('filters').scrollIntoView();};
+get('next').onclick = () => {page++;draw();get('filters').scrollIntoView();};
+function filterReceipts(onlyMine) {
+  mine=onlyMine;
+  get('search').value=get('model').value='';
+  page=1;
+  history.replaceState(null,'',mine?'#my-claims':'#filters');
+  draw();
+}
+get('mine').onclick = () => filterReceipts(!mine);
+get('reset').onclick = () => filterReceipts(false);
+for (const id of ['model','search']) get(id).oninput=()=>{page=1;draw();};
+function start() {
+  for (const model of models) get('model').add(new Option(`${model.slot} · ${modelLabel(model)}`,model.slot));
+  try {
+    for (const row of rows) {
+      const raw = store.getItem(prefix+row.id);
+      if (!raw) continue;
+      try {
+        const record = JSON.parse(raw);
+        if (fields.every(field=>validField(field,record?.[field]))) records.set(row.id,record);
+      } catch {continue;}
+    }
+  } catch {get('notice').textContent='浏览器无法保存认领单，请在刷新前复制。';}
+  mine = location.hash==='#my-claims';
+  draw();
+  if (mine) get('filters').scrollIntoView();
+  if (shared) {
+    refreshShared().then(() => {if (location.hash==='#my-claims') get('filters').scrollIntoView();});
+    setInterval(() => {if (!document.hidden && !get('panel').open) refreshShared();}, 15000);
+  }
+}
+get('refresh').onclick = () => shared ? refreshShared() : draw();
+if (shared) {
+  get('intro').textContent = '选择题目和模型，填写姓名、GitHub 和 Hugging Face 用户名后确认认领。认领会立即写入共享表并锁定该工单，其他参与者无法重复认领。';
+  get('receiptNote').textContent = '认领已写入共享表并锁定工单。请将认领单私发给负责人，收到确认和授权后再运行。';
+  get('formNote').textContent = '三项均为必填。不要填写邮箱、主页链接、密码或 Token。认领信息写入共享表，仅负责人可见账号列。';
+} else {
+  const banner = document.createElement('p');
+  banner.className = 'info';
+  banner.id = 'modeBanner';
+  banner.style.margin = '8px 0 16px';
+  banner.textContent = '当前为个人认领单模式：尚未接入共享表格。认领不会锁定工单，也不会同步给其他人，认领单只保存在当前浏览器。';
+  get('intro').after(banner);
+}
+start();
+</script>
+</body>
+</html>
