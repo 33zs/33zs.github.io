@@ -98,7 +98,8 @@
     <label>姓名<input id="owner" name="owner" required maxlength="40" placeholder="填写团队中使用的姓名"></label>
     <label>GitHub 用户名<input id="github" name="github" required maxlength="39" autocapitalize="none" spellcheck="false" placeholder="例如 octocat"></label>
     <label>Hugging Face 用户名<input id="hf" name="hf" required maxlength="96" autocapitalize="none" spellcheck="false" placeholder="例如 alex-ml"></label>
-    <small id="formNote">三项均为必填。不要填写邮箱、主页链接、密码或 Token。认领单仅保存在当前标签页，关闭前请复制并私发给负责人。</small>
+    <label>GitHub 绑定邮箱<input id="email" name="email" type="email" required maxlength="254" autocapitalize="none" spellcheck="false" placeholder="用于接收 GitHub 仓库邀请，例如 you@example.com"></label>
+    <small id="formNote">四项均为必填。邮箱填 GitHub 账号绑定的邮箱，仅用于发送仓库邀请；不要填写主页链接、密码或 Token。认领单仅保存在当前标签页，关闭前请复制并私发给负责人。</small>
   </form>
   <div id="commands" hidden>
     <div id="receipt">
@@ -151,11 +152,12 @@ let current, page = 1, mine = false;
 const format = number => number.toLocaleString('en-US');
 const modelLabel = model => model.model.split('/').pop();
 const agentLabel = model => `${model.agent} ${model.version} · ${model.effort}`;
-const fields = ['owner','github','hf'];
+const fields = ['owner','github','hf','email'];
 const rules = {
   owner: /^[\p{L}\p{N}][\p{L}\p{M}\p{N} .·'’_-]{0,39}$/u,
   github: /^(?!.*--)[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i,
-  hf: /^[a-z\d](?:[a-z\d_-]{0,94}[a-z\d])?$/i
+  hf: /^[a-z\d](?:[a-z\d_-]{0,94}[a-z\d])?$/i,
+  email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 };
 function validField(field,value) {
   return typeof value==='string' && rules[field].test(value) && !/^(hf_|gh[pousr]_|github_pat_|sk-)[a-z\d_-]{16,}$/i.test(value);
@@ -254,13 +256,13 @@ function show(row,editing=false) {
   get('warning').textContent = '';
   get('confirm').textContent = editing?'保存修改':'确认认领';
   for (const field of fields) {
-    get(field).value = editing?saved[field]:'';
+    get(field).value = editing?(saved[field] || ''):'';
     get(field).removeAttribute('aria-invalid');
   }
   get('confirm').disabled = !editing;
   if (viewing) {
     get('setupLink').href = '../../omnifex-benchmark/index.html' + (row.model.agent==='opencode'?'?gateway=1':'') + '#quick-start';
-    get('summary').textContent = `Omnifex · ${row.id} · ${modelLabel(row.model)}\n姓名：${saved.owner}\nGitHub：${saved.github}\nHugging Face：${saved.hf}`;
+    get('summary').textContent = `Omnifex · ${row.id} · ${modelLabel(row.model)}\n姓名：${saved.owner}\nGitHub：${saved.github}\nHugging Face：${saved.hf}\nGitHub 绑定邮箱：${saved.email}`;
     const name = 'omnifex-'+row.id.toLowerCase();
     const command = 'harbor run --env-file .env -c "${ROSTER_DIR:?}/'+row.model.yaml+'.yaml" -p tasks';
     const lookup = `python -c 'import hashlib,json,sys; task=json.load(open("registry.json"))[0]["tasks"][${row.index}]["name"]; hashlib.sha256(("omnifex-4:"+task).encode()).hexdigest().startswith("${row.digest}") or sys.exit("题包版本不匹配，请核对下载版本"); print(task)'`;
@@ -285,7 +287,7 @@ function validate() {
     const valid = validField(field,value);
     const invalid = Boolean(input.value) && !valid;
     input.setAttribute('aria-invalid',String(invalid));
-    if (invalid && !warning) warning = field==='owner'?'请填写有效姓名。':`请填写有效的 ${field==='github'?'GitHub':'Hugging Face'} 用户名，不要填写链接、邮箱或密钥。`;
+    if (invalid && !warning) warning = field==='owner'?'请填写有效姓名。':field==='email'?'请填写有效邮箱地址。':`请填写有效的 ${field==='github'?'GitHub':'Hugging Face'} 用户名，不要填写链接、邮箱或密钥。`;
     if (!valid) complete = false;
     record[field] = value;
   }
@@ -385,7 +387,9 @@ function start() {
       if (!raw) continue;
       try {
         const record = JSON.parse(raw);
-        if (fields.every(field=>validField(field,record?.[field]))) records.set(row.id,record);
+        if (!record || typeof record !== 'object') continue;
+        if (record.email === undefined) record.email = '';
+        if (fields.every(field => field === 'email' ? (record.email === '' || validField(field,record.email)) : validField(field,record[field]))) records.set(row.id,record);
       } catch {continue;}
     }
   } catch {get('notice').textContent='浏览器无法保存认领单，请在刷新前复制。';}
@@ -402,7 +406,7 @@ if (shared) {
   get('clear').textContent = '退回工单';
   get('intro').textContent = '选择题目和模型，填写姓名、GitHub 和 Hugging Face 用户名后确认认领。认领会立即写入共享表并锁定该工单，其他参与者无法重复认领。';
   get('receiptNote').textContent = '认领已写入共享表并锁定工单。请将认领单私发给负责人，收到确认和授权后再运行。';
-  get('formNote').textContent = '三项均为必填。不要填写邮箱、主页链接、密码或 Token。认领信息写入共享表，仅负责人可见账号列。';
+  get('formNote').textContent = '四项均为必填。邮箱填 GitHub 账号绑定的邮箱，仅用于发送仓库邀请；不要填写主页链接、密码或 Token。认领信息写入共享表，仅负责人可见。';
 } else {
   const banner = document.createElement('p');
   banner.className = 'info';
