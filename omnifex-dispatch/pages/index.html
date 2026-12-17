@@ -341,11 +341,11 @@ get('clear').onclick = async () => {
     } catch (error) {
       get('warning').textContent = error.message || '退回失败，请稍后重试。';
       button.disabled = false;
-      button.textContent = '删除认领单';
+      button.textContent = shared ? '退回工单' : '删除认领单';
       return;
     }
     button.disabled = false;
-    button.textContent = '删除认领单';
+    button.textContent = shared ? '退回工单' : '删除认领单';
   }
   records.delete(row.id);
   try {store.removeItem(prefix+row.id);} catch {}
@@ -399,6 +399,7 @@ function start() {
 }
 get('refresh').onclick = () => shared ? refreshShared() : draw();
 if (shared) {
+  get('clear').textContent = '退回工单';
   get('intro').textContent = '选择题目和模型，填写姓名、GitHub 和 Hugging Face 用户名后确认认领。认领会立即写入共享表并锁定该工单，其他参与者无法重复认领。';
   get('receiptNote').textContent = '认领已写入共享表并锁定工单。请将认领单私发给负责人，收到确认和授权后再运行。';
   get('formNote').textContent = '三项均为必填。不要填写邮箱、主页链接、密码或 Token。认领信息写入共享表，仅负责人可见账号列。';
